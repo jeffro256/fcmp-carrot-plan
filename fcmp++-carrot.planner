@@ -122,128 +122,142 @@
     <task id="21" name="wallet: upstream misc stuff before FCMP++" note="https://github.com/monero-project/monero/pull/10995" work="28800" duration="28800" start="20260812T000000Z" end="20260812T170000Z" work-start="20260812T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
       <constraint type="start-no-earlier-than" time="20260812T000000Z"/>
     </task>
-    <task id="22" name="carrot-fcmp integration merges" note="" work="144000" duration="144000" start="20261214T170000Z" end="20261221T170000Z" work-start="20261215T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+    <task id="22" name="wallet: exported hot-cold outputs flag coinbase" note="" work="28800" duration="28800" start="20261201T000000Z" end="20261201T170000Z" work-start="20261201T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+      <constraint type="start-no-earlier-than" time="20261201T000000Z"/>
+    </task>
+    <task id="23" name="carrot-fcmp integration merges" note="" work="144000" duration="144000" start="20261214T170000Z" end="20261221T170000Z" work-start="20261215T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
       <predecessors>
         <predecessor id="1" predecessor-id="21" type="FS"/>
         <predecessor id="1" predecessor-id="20" type="FS"/>
       </predecessors>
     </task>
-    <task id="23" name="RandomX v2 + intermediate merge" note="" work="144000" duration="144000" start="20261019T000000Z" end="20261023T170000Z" work-start="20261019T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+    <task id="24" name="RandomX v2 + intermediate merge" note="" work="144000" duration="144000" start="20261019T000000Z" end="20261023T170000Z" work-start="20261019T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
       <constraint type="start-no-earlier-than" time="20261019T000000Z"/>
     </task>
-    <task id="24" name="TX relay v2 double-spend debug" note="" work="144000" duration="144000" start="20260722T000000Z" end="20260728T170000Z" work-start="20260722T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work"/>
-    <task id="25" name="TX relay v2 merge" note="" work="288000" duration="288000" start="20261007T000000Z" end="20261020T170000Z" work-start="20261007T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+    <task id="25" name="TX relay v2 double-spend debug" note="" work="144000" duration="144000" start="20260722T000000Z" end="20260728T170000Z" work-start="20260722T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work"/>
+    <task id="26" name="TX relay v2 merge" note="" work="288000" duration="288000" start="20261007T000000Z" end="20261020T170000Z" work-start="20261007T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
       <constraint type="start-no-earlier-than" time="20261007T000000Z"/>
       <predecessors>
-        <predecessor id="1" predecessor-id="24" type="FS"/>
+        <predecessor id="1" predecessor-id="25" type="FS"/>
       </predecessors>
     </task>
-    <task id="26" name="guix: add rust" note="https://github.com/monero-project/monero/pull/9801" work="144000" duration="144000" start="20260722T000000Z" end="20260728T170000Z" work-start="20260722T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work"/>
-    <task id="27" name="guix: bootstapple FCMP++" note="https://github.com/monero-project/monero/pull/9440" work="144000" duration="144000" start="20260728T170000Z" end="20260804T170000Z" work-start="20260729T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work">
-      <predecessors>
-        <predecessor id="1" predecessor-id="26" type="FS"/>
-      </predecessors>
-    </task>
-    <task id="28" name="HF activation merge" note="" work="28800" duration="28800" start="20261221T170000Z" end="20261222T170000Z" work-start="20261222T080000Z" percent-complete="22" priority="0" type="normal" scheduling="fixed-work">
+    <task id="27" name="guix: add rust" note="https://github.com/monero-project/monero/pull/9801" work="144000" duration="144000" start="20260722T000000Z" end="20260728T170000Z" work-start="20260722T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work"/>
+    <task id="28" name="guix: bootstapple FCMP++" note="https://github.com/monero-project/monero/pull/9440" work="144000" duration="144000" start="20260728T170000Z" end="20260804T170000Z" work-start="20260729T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work">
       <predecessors>
         <predecessor id="1" predecessor-id="27" type="FS"/>
-        <predecessor id="1" predecessor-id="25" type="FS"/>
+      </predecessors>
+    </task>
+    <task id="29" name="HF activation merge" note="" work="28800" duration="28800" start="20261221T170000Z" end="20261222T170000Z" work-start="20261222T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+      <predecessors>
         <predecessor id="1" predecessor-id="23" type="FS"/>
-        <predecessor id="1" predecessor-id="22" type="FS"/>
+        <predecessor id="1" predecessor-id="28" type="FS"/>
+        <predecessor id="1" predecessor-id="26" type="FS"/>
+        <predecessor id="1" predecessor-id="24" type="FS"/>
         <predecessor id="1" predecessor-id="13" type="FS"/>
       </predecessors>
     </task>
-    <task id="29" name="Pre-release code freeze" note="" work="576000" duration="576000" start="20261222T170000Z" end="20270119T170000Z" work-start="20261223T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
-      <predecessors>
-        <predecessor id="1" predecessor-id="28" type="FS"/>
-      </predecessors>
-    </task>
-    <task id="30" name="First HF-enabled binary release" note="" work="144000" duration="144000" start="20270119T170000Z" end="20270126T170000Z" work-start="20270120T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+    <task id="30" name="Pre-release code freeze" note="" work="576000" duration="576000" start="20261222T170000Z" end="20270119T170000Z" work-start="20261223T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
       <predecessors>
         <predecessor id="1" predecessor-id="29" type="FS"/>
-        <predecessor id="1" predecessor-id="28" type="FS"/>
       </predecessors>
     </task>
-    <task id="31" name="HF mandatory waiting period" note="" work="3456000" duration="3456000" start="20261222T170000Z" end="20270608T170000Z" work-start="20261223T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+    <task id="31" name="First HF-enabled binary release" note="" work="144000" duration="144000" start="20270119T170000Z" end="20270126T170000Z" work-start="20270120T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
       <predecessors>
-        <predecessor id="1" predecessor-id="28" type="FS"/>
+        <predecessor id="1" predecessor-id="30" type="FS"/>
+        <predecessor id="1" predecessor-id="29" type="FS"/>
       </predecessors>
     </task>
-    <task id="32" name="Circuit + Gadget follow-up dev" note="See https://github.com/monero-oxide/monero-oxide/commit/31c26d96eaadbba910ffe3613ad8b4cf9c598a93" work="288000" duration="288000" start="20260825T170000Z" end="20260908T170000Z" work-start="20260826T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work">
+    <task id="32" name="HF mandatory waiting period" note="" work="3456000" duration="3456000" start="20261222T170000Z" end="20270608T170000Z" work-start="20261223T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+      <predecessors>
+        <predecessor id="1" predecessor-id="29" type="FS"/>
+      </predecessors>
+    </task>
+    <task id="33" name="Circuit + Gadget follow-up dev" note="See https://github.com/monero-oxide/monero-oxide/commit/31c26d96eaadbba910ffe3613ad8b4cf9c598a93" work="288000" duration="288000" start="20260825T170000Z" end="20260908T170000Z" work-start="20260826T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work">
       <predecessors>
         <predecessor id="1" predecessor-id="1" type="FS"/>
       </predecessors>
     </task>
-    <task id="33" name="FCMP++ integration follow-up dev" note="" work="288000" duration="288000" start="20261210T170000Z" end="20261224T170000Z" work-start="20261211T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+    <task id="34" name="FCMP++ integration follow-up dev" note="" work="288000" duration="288000" start="20261210T170000Z" end="20261224T170000Z" work-start="20261211T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
       <predecessors>
         <predecessor id="1" predecessor-id="11" type="FS"/>
-        <predecessor id="1" predecessor-id="32" type="FS"/>
-      </predecessors>
-    </task>
-    <task id="34" name="Follow-up fix binary release" note="" work="144000" duration="144000" start="20261224T170000Z" end="20261231T170000Z" work-start="20261225T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
-      <predecessors>
         <predecessor id="1" predecessor-id="33" type="FS"/>
       </predecessors>
     </task>
-    <task id="35" name="Trezor HW dev" note="" work="2592000" duration="2592000" start="20260722T000000Z" end="20261124T170000Z" work-start="20260722T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-    <task id="36" name="Trezor HW merges" note="" work="144000" duration="144000" start="20261124T170000Z" end="20261201T170000Z" work-start="20261125T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+    <task id="35" name="Follow-up fix binary release" note="" work="144000" duration="144000" start="20261224T170000Z" end="20261231T170000Z" work-start="20261225T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
       <predecessors>
-        <predecessor id="1" predecessor-id="35" type="FS"/>
+        <predecessor id="1" predecessor-id="34" type="FS"/>
       </predecessors>
     </task>
-    <task id="37" name="Ledger HW dev" note="" work="2592000" duration="2592000" start="20260722T000000Z" end="20261124T170000Z" work-start="20260722T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-    <task id="38" name="Ledger HW merges" note="" work="144000" duration="144000" start="20261124T170000Z" end="20261201T170000Z" work-start="20261125T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+    <task id="36" name="carrot.rs follow-up dev" note="" work="86400" duration="86400" start="20261201T000000Z" end="20261203T170000Z" work-start="20261201T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+      <constraint type="start-no-earlier-than" time="20261201T000000Z"/>
+    </task>
+    <task id="37" name="Trezor HW dev" note="" work="2304000" duration="2304000" start="20261203T170000Z" end="20270325T170000Z" work-start="20261204T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+      <predecessors>
+        <predecessor id="1" predecessor-id="36" type="FS"/>
+      </predecessors>
+    </task>
+    <task id="38" name="Trezor HW merges" note="" work="144000" duration="144000" start="20270325T170000Z" end="20270401T170000Z" work-start="20270326T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
       <predecessors>
         <predecessor id="1" predecessor-id="37" type="FS"/>
       </predecessors>
     </task>
-    <task id="39" name="Multisig dev" note="" work="1296000" duration="1296000" start="20260722T000000Z" end="20260922T170000Z" work-start="20260722T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-    <task id="40" name="Multisig merges" note="" work="28800" duration="28800" start="20260922T170000Z" end="20260923T170000Z" work-start="20260923T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+    <task id="39" name="Ledger HW dev" note="" work="2304000" duration="2304000" start="20261201T000000Z" end="20270322T170000Z" work-start="20261201T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+      <constraint type="start-no-earlier-than" time="20261201T000000Z"/>
+    </task>
+    <task id="40" name="Ledger HW merges" note="" work="144000" duration="144000" start="20270322T170000Z" end="20270329T170000Z" work-start="20270323T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
       <predecessors>
         <predecessor id="1" predecessor-id="39" type="FS"/>
       </predecessors>
     </task>
-    <task id="41" name="Hot-cold dev" note="" work="144000" duration="144000" start="20260722T000000Z" end="20260728T170000Z" work-start="20260722T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-    <task id="42" name="Hot-cold merges" note="" work="144000" duration="144000" start="20260728T170000Z" end="20260804T170000Z" work-start="20260729T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+    <task id="41" name="Multisig dev" note="" work="1296000" duration="1296000" start="20260722T000000Z" end="20260922T170000Z" work-start="20260722T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+    <task id="42" name="Multisig merges" note="" work="28800" duration="28800" start="20260922T170000Z" end="20260923T170000Z" work-start="20260923T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
       <predecessors>
         <predecessor id="1" predecessor-id="41" type="FS"/>
       </predecessors>
     </task>
-    <task id="43" name="Wallet knowledge dev" note="" work="144000" duration="144000" start="20260728T170000Z" end="20260804T170000Z" work-start="20260729T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
-      <predecessors>
-        <predecessor id="1" predecessor-id="41" type="FS"/>
-      </predecessors>
-    </task>
-    <task id="44" name="Wallet knowledge merges" note="" work="144000" duration="144000" start="20260804T170000Z" end="20260811T170000Z" work-start="20260805T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+    <task id="43" name="Hot-cold dev" note="https://github.com/seraphis-migration/monero/pull/52 and https://github.com/seraphis-migration/monero/pull/504" work="144000" duration="144000" start="20260722T000000Z" end="20260728T170000Z" work-start="20260722T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work"/>
+    <task id="44" name="Hot-cold merges" note="" work="144000" duration="144000" start="20261201T000000Z" end="20261207T170000Z" work-start="20261201T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+      <constraint type="start-no-earlier-than" time="20261201T000000Z"/>
       <predecessors>
         <predecessor id="1" predecessor-id="43" type="FS"/>
       </predecessors>
     </task>
-    <task id="45" name="Fully-featured merge" note="" work="28800" duration="28800" start="20261224T170000Z" end="20261225T170000Z" work-start="20261225T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+    <task id="45" name="Wallet knowledge dev" note="" work="144000" duration="144000" start="20260728T170000Z" end="20260804T170000Z" work-start="20260729T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
       <predecessors>
-        <predecessor id="1" predecessor-id="33" type="FS"/>
+        <predecessor id="1" predecessor-id="43" type="FS"/>
+      </predecessors>
+    </task>
+    <task id="46" name="Wallet knowledge merges" note="" work="144000" duration="144000" start="20260804T170000Z" end="20260811T170000Z" work-start="20260805T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+      <predecessors>
+        <predecessor id="1" predecessor-id="45" type="FS"/>
+      </predecessors>
+    </task>
+    <task id="47" name="Fully-featured merge" note="" work="28800" duration="28800" start="20270401T170000Z" end="20270402T170000Z" work-start="20270402T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+      <predecessors>
+        <predecessor id="1" predecessor-id="22" type="FS"/>
+        <predecessor id="1" predecessor-id="34" type="FS"/>
+        <predecessor id="1" predecessor-id="46" type="FS"/>
         <predecessor id="1" predecessor-id="44" type="FS"/>
+        <predecessor id="1" predecessor-id="29" type="FS"/>
         <predecessor id="1" predecessor-id="42" type="FS"/>
-        <predecessor id="1" predecessor-id="28" type="FS"/>
         <predecessor id="1" predecessor-id="40" type="FS"/>
         <predecessor id="1" predecessor-id="38" type="FS"/>
-        <predecessor id="1" predecessor-id="36" type="FS"/>
       </predecessors>
     </task>
-    <task id="46" name="Fully-featured binary release" note="" work="144000" duration="144000" start="20261225T170000Z" end="20270101T170000Z" work-start="20261228T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
-      <predecessors>
-        <predecessor id="1" predecessor-id="45" type="FS"/>
-      </predecessors>
-    </task>
-    <task id="47" name="Pre-activation code freeze" note="" work="1152000" duration="1152000" start="20261225T170000Z" end="20270219T170000Z" work-start="20261228T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
-      <predecessors>
-        <predecessor id="1" predecessor-id="45" type="FS"/>
-      </predecessors>
-    </task>
-    <task id="48" name="FCMP++ activation" note="" work="28800" duration="28800" start="20270608T170000Z" end="20270609T170000Z" work-start="20270609T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+    <task id="48" name="Fully-featured binary release" note="" work="144000" duration="144000" start="20270402T170000Z" end="20270409T170000Z" work-start="20270405T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
       <predecessors>
         <predecessor id="1" predecessor-id="47" type="FS"/>
-        <predecessor id="1" predecessor-id="31" type="FS"/>
+      </predecessors>
+    </task>
+    <task id="49" name="Pre-activation code freeze" note="" work="1152000" duration="1152000" start="20270402T170000Z" end="20270528T170000Z" work-start="20270405T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+      <predecessors>
+        <predecessor id="1" predecessor-id="47" type="FS"/>
+      </predecessors>
+    </task>
+    <task id="50" name="FCMP++ activation" note="" work="28800" duration="28800" start="20270608T170000Z" end="20270609T170000Z" work-start="20270609T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+      <predecessors>
+        <predecessor id="1" predecessor-id="49" type="FS"/>
+        <predecessor id="1" predecessor-id="32" type="FS"/>
       </predecessors>
     </task>
   </tasks>
